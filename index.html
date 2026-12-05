@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questionário para orçamento de sistema | RCUNHA Technologies</title>
+<meta name="description" content="Questionário para levantamento de requisitos e orçamento de sistemas, sites e aplicativos — RCUNHA Technologies.">
+<meta name="theme-color" content="#04070b">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20256%20256%22%20role%3D%22img%22%20aria-labelledby%3D%22title%22%3E%20%3Crect%20width%3D%22256%22%20height%3D%22256%22%20rx%3D%2248%22%20fill%3D%22%23000000%22/%3E%20%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%20%3Cpath%20d%3D%22M43%20151V73h46c27%200%2043%2014%2043%2037%200%2019-11%2031-30%2036l35%2037h-42l-30-34h-7v34H43Z%22%20stroke%3D%22%2300A6FF%22%20stroke-width%3D%2213%22/%3E%20%3Cpath%20d%3D%22M139%20116c0-28%2019-46%2048-46h18c27%200%2044%2016%2044%2041v2h-33c-1-10-6-15-15-15h-14c-11%200-16%206-16%2017v36c0%2011%205%2017%2016%2017h14c9%200%2014-5%2015-15h33v2c0%2025-17%2041-44%2041h-18c-29%200-48-18-48-46v-36Z%22%20stroke%3D%22%23C0C0C0%22%20stroke-width%3D%2213%22/%3E%20%3Cpath%20d%3D%22M35%20184c39%2039%20144%2048%20221%202%22%20stroke%3D%22%2300A6FF%22%20stroke-width%3D%224%22/%3E%20%3C/g%3E%20%3Ccircle%20cx%3D%2254%22%20cy%3D%22218%22%20r%3D%223%22%20fill%3D%22%23C0C0C0%22/%3E%3Ccircle%20cx%3D%2265%22%20cy%3D%22224%22%20r%3D%222.5%22%20fill%3D%22%2300A6FF%22/%3E%20%3Ctext%20x%3D%22215%22%20y%3D%2259%22%20fill%3D%22%23C0C0C0%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22700%22%3E%E2%84%A2%3C/text%3E%20%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #04070b; --card: #0b1118; --card-2: #0f1720; --text: #e8edf2; --muted: #a3adb8;
+    --silver: #c0c0c0; --line: #233140; --line-2: #2f4152;
+    --accent: #00a6ff; --accent-ink: #00131f; --accent-soft: rgba(0, 166, 255, .10); --glow: 0 0 0 1px #00a6ff, 0 0 18px rgba(0, 166, 255, .25);
+    --danger: #ff6b6b; --radius: 14px;
+    --display: "Exo 2", "Rajdhani", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--text); background: var(--bg);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; min-height: 100vh; }
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(60% 40% at 0% 0%, rgba(0, 166, 255, .16), transparent 70%),
+      radial-gradient(50% 35% at 100% 100%, rgba(0, 166, 255, .12), transparent 70%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='48' viewBox='0 0 56 48'%3E%3Cpath d='M14 1h28l14 23-14 23H14L0 24z' fill='none' stroke='%2300a6ff' stroke-opacity='.07'/%3E%3C/svg%3E"),
+      var(--bg); }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 48px; }
+
+  /* Marca */
+  .brand { display: flex; align-items: center; gap: 14px; padding-bottom: 18px; margin-bottom: 22px;
+    border-bottom: 1px solid var(--line); position: relative; }
+  .brand::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 120px; height: 2px;
+    background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+  .logo-mono { width: 64px; height: 64px; flex: none; border-radius: 14px; box-shadow: 0 0 24px rgba(0, 166, 255, .25); }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+  .brand-text .b1 { font-family: var(--display); font-weight: 700; font-size: 26px; letter-spacing: 2px; color: var(--silver); }
+  .brand-text .b1 sup { font-size: 10px; margin-left: 2px; }
+  .brand-text .b2 { font-family: var(--display); font-weight: 600; font-size: 13px; letter-spacing: 5px; color: var(--accent); margin-top: 3px; }
+  .brand-text .b3 { font-size: 11px; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; margin-top: 4px; }
+  .logo-horiz { display: none; width: 100%; max-width: 520px; height: auto; }
+  @media (min-width: 640px) {
+    .logo-horiz { display: block; }
+    .logo-mono, .brand-text { display: none; }
+  }
+
+  .hero h1 { font-family: var(--display); font-weight: 700; font-size: 28px; line-height: 1.2; margin: 0 0 8px; color: #fff; letter-spacing: .3px; }
+  .hero p { color: var(--muted); margin: 0; }
+  .progress { margin: 22px 0 10px; }
+  .progress-top { display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+  .progress-top #stepName { color: var(--silver); font-weight: 600; }
+  .bar { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; }
+  .bar span { display: block; height: 100%; width: 0; transition: width .3s;
+    background: linear-gradient(90deg, #0077c2, var(--accent)); box-shadow: 0 0 10px var(--accent); }
+
+  .card { background: linear-gradient(180deg, var(--card-2), var(--card)); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 26px 20px; box-shadow: 0 10px 40px rgba(0, 0, 0, .45); }
+  .card h2 { font-family: var(--display); font-size: 22px; font-weight: 700; margin: 0 0 4px; color: #fff; }
+  .card h2::before { content: ""; display: inline-block; width: 4px; height: 18px; margin-right: 10px; vertical-align: -2px;
+    background: var(--accent); border-radius: 2px; box-shadow: 0 0 8px var(--accent); }
+  .card .intro { color: var(--muted); margin: 0 0 22px; }
+  .field { margin: 0 0 24px; }
+  .field[hidden] { display: none; }
+  .label { display: block; font-weight: 600; margin-bottom: 10px; color: var(--text); }
+  .req { color: var(--accent); margin-left: 3px; }
+  input[type=text], input[type=email], input[type=tel], input[type=date], textarea {
+    width: 100%; padding: 12px 14px; font: inherit; color: var(--text); background: #070c11;
+    border: 1px solid var(--line-2); border-radius: 10px; transition: border-color .15s, box-shadow .15s; }
+  input::placeholder, textarea::placeholder { color: #6c7987; }
+  textarea { min-height: 100px; resize: vertical; }
+  input:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: var(--glow); }
+  .opts { display: grid; gap: 8px; }
+  .opt { display: flex; gap: 12px; align-items: flex-start; padding: 11px 14px; border: 1px solid var(--line-2);
+    border-radius: 10px; cursor: pointer; background: #080d13; transition: border-color .15s, background .15s, box-shadow .15s; }
+  .opt:hover { border-color: #3d5871; }
+  .opt input { margin: 3px 0 0; width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
+  .opt.checked { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 14px rgba(0, 166, 255, .15); }
+  .opt:focus-within { box-shadow: var(--glow); }
+  .feat { border: 1px solid var(--line-2); border-radius: 10px; background: #080d13; transition: border-color .15s, background .15s; }
+  .feat + .feat { margin-top: 8px; }
+  .feat.checked { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 14px rgba(0, 166, 255, .15); }
+  .feat .opt { border: 0; background: transparent; box-shadow: none; }
+  .prio { display: none; gap: 6px; flex-wrap: wrap; padding: 0 14px 12px 44px; }
+  .feat.checked .prio { display: flex; }
+  .prio label { position: relative; font-size: 14px; padding: 4px 12px; border: 1px solid var(--line-2); border-radius: 99px;
+    background: #070c11; color: var(--muted); cursor: pointer; }
+  .prio input { position: absolute; opacity: 0; pointer-events: none; }
+  .prio label:has(input:checked) { border-color: var(--accent); color: var(--accent-ink); background: var(--accent); font-weight: 600; }
+  .prio label:has(input:focus-visible) { box-shadow: var(--glow); }
+  .prio-legend { font-size: 14px; color: var(--muted); margin: -4px 0 12px; }
+  .error { color: var(--danger); font-size: 14px; margin-top: 6px; display: none; }
+  .field.invalid .error { display: block; }
+  .field.invalid input[type=text], .field.invalid input[type=email], .field.invalid input[type=tel],
+  .field.invalid textarea, .field.invalid .opt { border-color: var(--danger); }
+  .consent { display: flex; gap: 12px; align-items: flex-start; color: var(--text); }
+  .consent input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--accent); flex: none; }
+  .nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; }
+  button { font-family: var(--display); font-size: 16px; font-weight: 700; letter-spacing: .5px; padding: 12px 22px;
+    border-radius: 10px; cursor: pointer; border: 1px solid var(--accent); transition: box-shadow .15s, transform .05s; }
+  button:active { transform: translateY(1px); }
+  button:focus-visible { outline: none; box-shadow: var(--glow); }
+  .btn-primary { background: linear-gradient(180deg, #2bb8ff, var(--accent)); color: var(--accent-ink); margin-left: auto;
+    box-shadow: 0 0 18px rgba(0, 166, 255, .35); }
+  .btn-primary:hover { box-shadow: 0 0 26px rgba(0, 166, 255, .55); }
+  .btn-primary:disabled { opacity: .6; cursor: wait; }
+  .btn-ghost { background: transparent; color: var(--silver); border-color: var(--line-2); }
+  .btn-ghost:hover { border-color: var(--silver); }
+  .alert { border-radius: 10px; padding: 12px 14px; margin-top: 16px; font-size: 15px; display: none; }
+  .alert.err { display: block; background: rgba(255, 107, 107, .1); border: 1px solid rgba(255, 107, 107, .4); color: #ffb3b3; }
+  .done { text-align: center; padding: 28px 8px; }
+  .done h2::before { display: none; }
+  .done .check { width: 56px; height: 56px; margin: 0 auto 14px; border-radius: 50%; display: grid; place-items: center;
+    border: 2px solid var(--accent); color: var(--accent); font-size: 28px; box-shadow: 0 0 22px rgba(0, 166, 255, .35); }
+  .done p { color: var(--muted); }
+  .done .proto { font-family: ui-monospace, monospace; color: var(--accent); background: var(--accent-soft);
+    border: 1px solid rgba(0, 166, 255, .35); padding: 4px 10px; border-radius: 6px; }
+  .loading { text-align: center; padding: 40px 20px; color: var(--muted); }
+  .loading[hidden], .card[hidden], .progress[hidden] { display: none; }
+  .spinner { width: 36px; height: 36px; margin: 0 auto 14px; border-radius: 50%;
+    border: 3px solid var(--line-2); border-top-color: var(--accent); animation: spin .9s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .draft { font-size: 13px; color: var(--muted); margin-top: 14px; text-align: center; }
+  footer { text-align: center; color: #6c7987; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; margin-top: 28px; }
+  footer b { color: var(--silver); font-family: var(--display); letter-spacing: 2px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="brand">
+    <svg class="logo-mono" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" >
+  
+  <rect width="256" height="256" rx="48" fill="#000000"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M43 151V73h46c27 0 43 14 43 37 0 19-11 31-30 36l35 37h-42l-30-34h-7v34H43Z" stroke="#00A6FF" stroke-width="13"/>
+    <path d="M139 116c0-28 19-46 48-46h18c27 0 44 16 44 41v2h-33c-1-10-6-15-15-15h-14c-11 0-16 6-16 17v36c0 11 5 17 16 17h14c9 0 14-5 15-15h33v2c0 25-17 41-44 41h-18c-29 0-48-18-48-46v-36Z" stroke="#C0C0C0" stroke-width="13"/>
+    <path d="M35 184c39 39 144 48 221 2" stroke="#00A6FF" stroke-width="4"/>
+  </g>
+  <circle cx="54" cy="218" r="3" fill="#C0C0C0"/><circle cx="65" cy="224" r="2.5" fill="#00A6FF"/>
+  <text x="215" y="59" fill="#C0C0C0" font-family="Arial, sans-serif" font-size="14" font-weight="700">™</text>
+</svg>
+    <svg class="logo-horiz" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" >
+  
+  
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M44 178V76h59c36 0 57 18 57 49 0 25-14 41-39 47l46 48h-55l-40-44h-9v44H44Z" stroke="#00A6FF" stroke-width="17"/>
+    <path d="M177 132c0-36 25-59 62-59h24c36 0 59 21 59 55v3h-43c-1-13-7-20-19-20h-18c-14 0-21 8-21 22v46c0 14 7 22 21 22h18c12 0 18-7 19-20h43v3c0 34-23 55-59 55h-24c-37 0-62-23-62-59v-48Z" stroke="#C0C0C0" stroke-width="17"/>
+    <path d="M26 216C79 268 224 281 326 219c33-20 53-45 63-74" stroke="#00A6FF" stroke-width="5"/>
+    <path d="m380 144 10 1-5 9" stroke="#00A6FF" stroke-width="5"/>
+  </g>
+  <circle cx="67" cy="252" r="4" fill="#C0C0C0"/><circle cx="82" cy="260" r="3" fill="#00A6FF"/><rect x="98" y="263" width="6" height="6" fill="#C0C0C0"/>
+  <text x="430" y="145" fill="#C0C0C0" font-family="Exo 2, Rajdhani, Arial, sans-serif" font-size="62" font-weight="700" letter-spacing="2">RCUNHA</text>
+  <text x="697" y="103" fill="#C0C0C0" font-family="Arial, sans-serif" font-size="17" font-weight="700">™</text>
+  <text x="433" y="194" fill="#00A6FF" font-family="Exo 2, Rajdhani, Arial, sans-serif" font-size="28" font-weight="600" letter-spacing="7">TECHNOLOGIES</text>
+  <path d="M432 218h455" stroke="#414A52" stroke-width="2"/>
+  <text x="433" y="254" fill="#C0C0C0" font-family="Arial, sans-serif" font-size="18" font-weight="500" letter-spacing="3">DESENVOLVIMENTO DE SOFTWARE</text>
+</svg>
+    <div class="brand-text"><span class="b1">RCUNHA<sup>™</sup></span><span class="b2">TECHNOLOGIES</span><span class="b3">Desenvolvimento de software</span></div>
+    <span class="hp-label" style="position:absolute;left:-9999px">RCUNHA Technologies — Desenvolvimento de software</span>
+  </header>
+  <div class="hero">
+    <h1 id="pageTitle">Questionário para orçamento de sistema</h1>
+    <p>Leva de 10 a 15 minutos. Quanto mais detalhes, mais certeira fica a proposta. Se não souber responder algo, marque "Não sei" ou deixe em branco.</p>
+  </div>
+
+  <div class="card loading" id="loading" role="status" aria-live="polite">
+    <div class="spinner" aria-hidden="true"></div>
+    <p id="loadingMsg">Carregando o questionário...</p>
+    <button type="button" class="btn-ghost" id="btnRetry" hidden>Tentar de novo</button>
+  </div>
+
+  <div class="progress" id="progress">
+    <div class="progress-top"><span id="stepName"></span><span id="stepCount"></span></div>
+    <div class="bar"><span id="barFill"></span></div>
+  </div>
+
+  <form id="form" class="card" novalidate>
+    <div id="steps"></div>
+    <div class="hp" aria-hidden="true"><label>Website <input type="text" id="_website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="nav">
+      <button type="button" class="btn-ghost" id="btnBack">Voltar</button>
+      <button type="button" class="btn-primary" id="btnNext">Continuar</button>
+    </div>
+    <div class="alert" id="alert" role="alert"></div>
+  </form>
+  <p class="draft" id="draftNote">Suas respostas ficam salvas neste aparelho até você enviar.</p>
+  <footer><b>RCUNHA Technologies</b> · Desenvolvimento de software</footer>
+</div>
+
+<script>
+// ====== CONFIGURE AQUI ======
+// Cole a URL do App da Web do Apps Script (termina em /exec)
+const API_URL = 'COLE_AQUI_A_URL_DO_APPS_SCRIPT/exec';
+// ============================
+
+let SCHEMA = [];
+const SCHEMA_CACHE = 'questionario_schema_v1';
+const PRIORIDADES = [
+  { v: 'Essencial', l: 'Essencial' },
+  { v: 'Importante', l: 'Importante' },
+  { v: 'Desejável', l: 'Desejável' }
+];
+const DRAFT_KEY = 'questionario_rascunho_v1';
+let current = 0;
+
+// ---------- estado ----------
+function readValues() {
+  const r = {};
+  SCHEMA.forEach(sec => sec.fields.forEach(f => {
+    const name = 'f_' + f.id;
+    if (f.type === 'checkbox') {
+      r[f.id] = [...document.querySelectorAll('input[name="' + name + '"]:checked')].map(i => i.value);
+    } else if (f.type === 'features') {
+      const out = {};
+      document.querySelectorAll('input[name="' + name + '"]:checked').forEach(i => {
+        const p = document.querySelector('input[name="prio_' + i.value + '"]:checked');
+        out[i.value] = p ? p.value : 'Importante';
+      });
+      r[f.id] = out;
+    } else if (f.type === 'radio') {
+      const c = document.querySelector('input[name="' + name + '"]:checked');
+      r[f.id] = c ? c.value : '';
+    } else if (f.type === 'consent') {
+      r[f.id] = document.getElementById(name).checked;
+    } else {
+      r[f.id] = document.getElementById(name).value.trim();
+    }
+  }));
+  return r;
+}
+
+function visible(cond, r) {
+  if (!cond) return true;
+  const v = r[cond.field];
+  const list = Array.isArray(v) ? v : (v && typeof v === 'object' ? Object.keys(v) : (v ? [v] : []));
+  if (cond.equals !== undefined) return v === cond.equals;
+  if (cond.notEquals !== undefined) return !!v && v !== cond.notEquals;
+  if (cond.includes !== undefined) return list.includes(cond.includes);
+  if (cond.includesAny !== undefined) return cond.includesAny.some(x => list.includes(x));
+  if (cond.filled) return list.length > 0;
+  return true;
+}
+
+function visibleSteps(r) {
+  return SCHEMA.map((s, i) => i).filter(i => visible(SCHEMA[i].showIf, r));
+}
+
+// ---------- montagem ----------
+function el(tag, attrs, children) {
+  const e = document.createElement(tag);
+  Object.entries(attrs || {}).forEach(([k, v]) => {
+    if (k === 'text') e.textContent = v; else if (v !== false && v !== undefined) e.setAttribute(k, v === true ? '' : v);
+  });
+  (children || []).forEach(c => c && e.appendChild(c));
+  return e;
+}
+
+function optionRow(type, name, value, text) {
+  const id = name + '_' + Math.random().toString(36).slice(2, 8);
+  const input = el('input', { type, name, value, id });
+  return el('label', { class: 'opt', for: id }, [input, el('span', { text })]);
+}
+
+function renderField(f) {
+  const wrap = el('div', { class: 'field', 'data-field': f.id });
+  const name = 'f_' + f.id;
+  const label = el('label', { class: 'label', for: ['text','email','tel','textarea','date'].includes(f.type) ? name : false });
+  label.textContent = f.label;
+  if (f.required && f.type !== 'consent') label.appendChild(el('span', { class: 'req', text: '*', 'aria-hidden': 'true' }));
+
+  if (f.type === 'consent') {
+    const input = el('input', { type: 'checkbox', id: name });
+    wrap.appendChild(el('label', { class: 'consent', for: name }, [input, el('span', { text: f.label })]));
+  } else {
+    wrap.appendChild(label);
+    if (f.type === 'textarea') {
+      wrap.appendChild(el('textarea', { id: name, placeholder: f.placeholder || false, maxlength: 5000 }));
+    } else if (['text','email','tel','date'].includes(f.type)) {
+      wrap.appendChild(el('input', { type: f.type, id: name, placeholder: f.placeholder || false, maxlength: 300,
+        autocomplete: f.type === 'email' ? 'email' : f.type === 'tel' ? 'tel' : (f.id === 'nome' ? 'name' : 'off') }));
+    } else if (f.type === 'radio' || f.type === 'checkbox') {
+      const box = el('div', { class: 'opts', role: f.type === 'radio' ? 'radiogroup' : 'group' });
+      f.options.forEach(o => box.appendChild(optionRow(f.type, name, o, o)));
+      wrap.appendChild(box);
+    } else if (f.type === 'features') {
+      wrap.appendChild(el('p', { class: 'prio-legend', text: 'Prioridade: Essencial = sem isso não serve · Importante = quero logo · Desejável = pode vir depois' }));
+      const box = el('div');
+      f.options.forEach(o => {
+        const id = name + '_' + o.id;
+        const chk = el('input', { type: 'checkbox', name, value: o.id, id });
+        const prio = el('div', { class: 'prio', role: 'radiogroup', 'aria-label': 'Prioridade de ' + o.label });
+        PRIORIDADES.forEach(p => {
+          const r = el('input', { type: 'radio', name: 'prio_' + o.id, value: p.v });
+          if (p.v === 'Importante') r.checked = true;
+          prio.appendChild(el('label', {}, [r, el('span', { text: p.l })]));
+        });
+        box.appendChild(el('div', { class: 'feat' }, [el('label', { class: 'opt', for: id }, [chk, el('span', { text: o.label })]), prio]));
+      });
+      wrap.appendChild(box);
+    }
+  }
+  wrap.appendChild(el('div', { class: 'error', text: 'Preencha este campo.' }));
+  return wrap;
+}
+
+function build() {
+  const steps = document.getElementById('steps');
+  SCHEMA.forEach((sec, i) => {
+    const s = el('section', { 'data-step': i, hidden: true });
+    s.appendChild(el('h2', { text: sec.title }));
+    if (sec.intro) s.appendChild(el('p', { class: 'intro', text: sec.intro }));
+    sec.fields.forEach(f => s.appendChild(renderField(f)));
+    steps.appendChild(s);
+  });
+  document.getElementById('form').addEventListener('input', onChange);
+  document.getElementById('form').addEventListener('change', onChange);
+  document.getElementById('btnNext').addEventListener('click', next);
+  document.getElementById('btnBack').addEventListener('click', back);
+}
+
+// ---------- comportamento ----------
+function refresh() {
+  const r = readValues();
+  SCHEMA.forEach(sec => sec.fields.forEach(f => {
+    const node = document.querySelector('[data-field="' + f.id + '"]');
+    node.hidden = !visible(f.showIf, r);
+  }));
+  document.querySelectorAll('.opt input').forEach(i => i.closest('.opt').classList.toggle('checked', i.checked));
+  document.querySelectorAll('.feat').forEach(fe => fe.classList.toggle('checked', fe.querySelector('.opt input').checked));
+
+  const vs = visibleSteps(r);
+  if (!vs.includes(current)) current = vs.find(i => i > current) ?? vs[vs.length - 1];
+  document.querySelectorAll('[data-step]').forEach(s => s.hidden = Number(s.dataset.step) !== current);
+  const pos = vs.indexOf(current);
+  document.getElementById('stepName').textContent = SCHEMA[current].title;
+  document.getElementById('stepCount').textContent = 'Etapa ' + (pos + 1) + ' de ' + vs.length;
+  document.getElementById('barFill').style.width = ((pos + 1) / vs.length * 100) + '%';
+  document.getElementById('btnBack').style.visibility = pos === 0 ? 'hidden' : 'visible';
+  document.getElementById('btnNext').textContent = pos === vs.length - 1 ? 'Enviar respostas' : 'Continuar';
+  return { r, vs, pos };
+}
+
+function onChange(e) {
+  const f = e.target.closest('.field');
+  if (f) f.classList.remove('invalid');
+  refresh();
+  saveDraft();
+}
+
+function validateStep(idx, r) {
+  let firstBad = null;
+  SCHEMA[idx].fields.forEach(f => {
+    const node = document.querySelector('[data-field="' + f.id + '"]');
+    node.classList.remove('invalid');
+    if (node.hidden) return;
+    const v = r[f.id];
+    let msg = '';
+    if (f.required) {
+      const empty = Array.isArray(v) ? !v.length : (f.type === 'consent' ? v !== true : !v);
+      if (empty) msg = f.type === 'consent' ? 'É preciso autorizar para enviar.' :
+        (f.type === 'checkbox' || f.type === 'radio') ? 'Escolha uma opção.' : 'Preencha este campo.';
+    }
+    if (!msg && f.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) msg = 'Confira o e-mail.';
+    if (!msg && f.type === 'tel' && v && v.replace(/\D/g, '').length < 10) msg = 'Informe o número com DDD.';
+    if (msg) {
+      node.classList.add('invalid');
+      node.querySelector('.error').textContent = msg;
+      if (!firstBad) firstBad = node;
+    }
+  });
+  if (firstBad) {
+    firstBad.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const focusable = firstBad.querySelector('input, textarea');
+    if (focusable) focusable.focus({ preventScroll: true });
+    return false;
+  }
+  return true;
+}
+
+function next() {
+  hideAlert();
+  const { r, vs, pos } = refresh();
+  if (!validateStep(current, r)) return;
+  if (pos === vs.length - 1) return submit(r);
+  current = vs[pos + 1];
+  refresh();
+  saveDraft();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function back() {
+  hideAlert();
+  const { vs, pos } = refresh();
+  if (pos > 0) current = vs[pos - 1];
+  refresh();
+  saveDraft();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function submit(r) {
+  const btn = document.getElementById('btnNext');
+  btn.disabled = true;
+  btn.textContent = 'Enviando...';
+  r._website = document.getElementById('_website').value;
+  fetch(API_URL, {
+    method: 'POST',
+    // text/plain evita a verificação CORS prévia, que o Apps Script não responde
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(r)
+  })
+    .then(resp => resp.json())
+    .then(res => {
+      if (!res || !res.ok) throw new Error(res && res.erro ? res.erro : 'Resposta inesperada do servidor.');
+      clearDraft();
+      const card = document.getElementById('form');
+      card.innerHTML = '';
+      card.appendChild(el('div', { class: 'done' }, [
+        el('div', { class: 'check', text: '✓', 'aria-hidden': 'true' }),
+        el('h2', { text: 'Respostas enviadas. Obrigado!' }),
+        el('p', { text: 'Vou analisar e entrar em contato pelo WhatsApp ou e-mail informado com a proposta.' }),
+        el('p', {}, [document.createTextNode('Protocolo: '), el('span', { class: 'proto', text: res.protocolo || '' })])
+      ]));
+      document.getElementById('progress').hidden = true;
+      document.getElementById('draftNote').hidden = true;
+      window.scrollTo({ top: 0 });
+    })
+    .catch(err => {
+      btn.disabled = false;
+      refresh();
+      showAlert('Não foi possível enviar: ' + (err && err.message ? err.message : err) + ' Suas respostas continuam aqui; verifique a conexão e tente de novo.');
+    });
+}
+
+function showAlert(t) { const a = document.getElementById('alert'); a.textContent = t; a.className = 'alert err'; }
+function hideAlert() { document.getElementById('alert').className = 'alert'; }
+
+// ---------- rascunho (fica só no aparelho do cliente) ----------
+function saveDraft() {
+  try { localStorage.setItem(DRAFT_KEY, JSON.stringify({ v: readValues(), step: current })); } catch (e) {}
+}
+function clearDraft() { try { localStorage.removeItem(DRAFT_KEY); } catch (e) {} }
+function loadDraft() {
+  let d = null;
+  try { d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); } catch (e) { d = null; }
+  if (!d || !d.v) return;
+  SCHEMA.forEach(sec => sec.fields.forEach(f => {
+    const v = d.v[f.id], name = 'f_' + f.id;
+    if (v === undefined) return;
+    if (f.type === 'checkbox' || f.type === 'radio') {
+      const vals = Array.isArray(v) ? v : [v];
+      document.querySelectorAll('input[name="' + name + '"]').forEach(i => i.checked = vals.includes(i.value));
+    } else if (f.type === 'features') {
+      Object.entries(v || {}).forEach(([id, p]) => {
+        const c = document.querySelector('input[name="' + name + '"][value="' + id + '"]');
+        if (c) c.checked = true;
+        const pr = document.querySelector('input[name="prio_' + id + '"][value="' + p + '"]');
+        if (pr) pr.checked = true;
+      });
+    } else if (f.type === 'consent') {
+      document.getElementById(name).checked = !!v;
+    } else {
+      document.getElementById(name).value = v;
+    }
+  }));
+  if (typeof d.step === 'number' && SCHEMA[d.step]) current = d.step;
+}
+
+// ---------- carregamento das perguntas ----------
+function setLoading(on, msg) {
+  document.getElementById('loading').hidden = !on;
+  document.getElementById('form').hidden = on;
+  document.getElementById('progress').hidden = on;
+  document.getElementById('draftNote').hidden = on;
+  if (msg) document.getElementById('loadingMsg').textContent = msg;
+  document.getElementById('btnRetry').hidden = !msg || on === 'loading';
+}
+
+function start(schema) {
+  SCHEMA = schema;
+  build();
+  loadDraft();
+  setLoading(false);
+  refresh();
+}
+
+function init() {
+  setLoading('loading', 'Carregando o questionário...');
+  document.getElementById('btnRetry').hidden = true;
+  fetch(API_URL)
+    .then(resp => resp.json())
+    .then(data => {
+      if (!data || !data.ok || !Array.isArray(data.schema)) throw new Error('resposta inválida');
+      try { localStorage.setItem(SCHEMA_CACHE, JSON.stringify(data.schema)); } catch (e) {}
+      start(data.schema);
+    })
+    .catch(() => {
+      let cached = null;
+      try { cached = JSON.parse(localStorage.getItem(SCHEMA_CACHE) || 'null'); } catch (e) { cached = null; }
+      if (Array.isArray(cached) && cached.length) return start(cached);
+      setLoading(true, 'Não foi possível carregar o questionário. Verifique sua conexão e tente de novo.');
+      document.getElementById('btnRetry').hidden = false;
+    });
+}
+
+document.getElementById('btnRetry').addEventListener('click', init);
+init();
+</script>
+</body>
+</html>
